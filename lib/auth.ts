@@ -17,10 +17,15 @@ export const authOptions: NextAuthOptions = {
         updateAge: 24 * 60 * 60,     // refresh the expiry at most once a day
     },
     callbacks: {
-        async jwt({ token, account, profile }) {
-            // On first sign-in, persist the provider's user id on the token.
-            if (account && profile) {
-                token.id = account.providerAccountId;
+        async jwt({ token, account }) {
+            // On first sign-in, store our database User.id on the token.
+            // (signIn runs first, so the user row already exists.)
+            if (account && token.email) {
+                const dbUser = await db.user.findUnique({
+                    where: { email: token.email },
+                    select: { id: true },
+                });
+                if (dbUser) token.id = dbUser.id;
             }
             return token;
         },
