@@ -18,31 +18,27 @@ export const authOptions: NextAuthOptions = {
     },
     callbacks: {
         async jwt({ token, account }) {
-            // On first sign-in, store our database User.id on the token.
-            // (signIn runs first, so the user row already exists.)
+            // `account` is only set on sign-in: create/update the user once
+            // and keep our database id on the token.
             if (account && token.email) {
-                const dbUser = await db.user.findUnique({
+                const user = await db.user.upsert({
                     where: { email: token.email },
+                    update: { name: token.name },
+                    create: { email: token.email, name: token.name, provider: "Google" },
                     select: { id: true },
                 });
-                if (dbUser) token.id = dbUser.id;
+                token.id = user.id;
             }
             return token;
         },
         async session({ session, token }) {
             if (session.user && token.id) {
-                session.user.id = token.id as string;
+                session.user.id = token.id;
             }
             return session;
         },
         async signIn({ user }) {
-            if (!user.email) return false;
-            await db.user.upsert({
-                where: { email: user.email },
-                update: { name: user.name },
-                create: { email: user.email, name: user.name, provider: "Google" }
-            })
-            return true;
+            return !!user.email;
         }
     },
 };
