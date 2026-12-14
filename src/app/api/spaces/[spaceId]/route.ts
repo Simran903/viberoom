@@ -1,4 +1,4 @@
-import { db } from "@/src/prisma/db";
+import { db } from "@/lib/db";
 import z from "zod";
 import { jsonError, requireSpaceHost, requireUser, type SpaceCtx } from "@/lib/guards";
 

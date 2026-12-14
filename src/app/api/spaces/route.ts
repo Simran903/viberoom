@@ -1,5 +1,5 @@
 import { auth } from "@/lib/auth";
-import { db } from "@/src/prisma/db";
+import { db } from "@/lib/db";
 import z from "zod";
 
 const CreateSpaceSchema = z.object({

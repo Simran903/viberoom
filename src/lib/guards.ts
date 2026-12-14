@@ -1,5 +1,5 @@
-import { db } from "@/src/prisma/db";
-import { auth } from "./auth";
+import { db } from "@/lib/db";
+import { auth } from "@/lib/auth";
 
 export type SpaceCtx = { params: Promise<{ spaceId: string }> };
 

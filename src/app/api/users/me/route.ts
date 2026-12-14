@@ -1,5 +1,5 @@
 import { auth } from "@/lib/auth";
-import { db } from "@/src/prisma/db";
+import { db } from "@/lib/db";
 
 export async function GET() {
     // 1. who is calling?

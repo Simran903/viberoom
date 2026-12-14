@@ -1,7 +1,7 @@
 import type { NextAuthOptions } from "next-auth";
 import { getServerSession } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
-import { db } from "@/src/prisma/db";
+import { db } from "@/lib/db";
 
 export const authOptions: NextAuthOptions = {
     providers: [
