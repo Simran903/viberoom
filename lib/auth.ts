@@ -1,6 +1,7 @@
 import type { NextAuthOptions } from "next-auth";
 import { getServerSession } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
+import { db } from "@/src/prisma/db";
 
 export const authOptions: NextAuthOptions = {
     providers: [
@@ -10,7 +11,11 @@ export const authOptions: NextAuthOptions = {
         }),
     ],
     secret: process.env.NEXTAUTH_SECRET,
-    session: { strategy: "jwt" },
+    session: {
+        strategy: "jwt",
+        maxAge: 90 * 24 * 60 * 60,   // 90 days
+        updateAge: 24 * 60 * 60,     // refresh the expiry at most once a day
+    },
     callbacks: {
         async jwt({ token, account, profile }) {
             // On first sign-in, persist the provider's user id on the token.
@@ -25,6 +30,15 @@ export const authOptions: NextAuthOptions = {
             }
             return session;
         },
+        async signIn({ user }) {
+            if (!user.email) return false;
+            await db.user.upsert({
+                where: { email: user.email },
+                update: { name: user.name },
+                create: { email: user.email, name: user.name, provider: "Google" }
+            })
+            return true;
+        }
     },
 };
 
