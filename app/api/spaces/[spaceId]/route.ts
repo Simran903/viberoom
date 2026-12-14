@@ -1,8 +1,6 @@
-import { auth } from "@/lib/auth";
 import { db } from "@/src/prisma/db";
 import z from "zod";
-
-type Ctx = { params: Promise<{ spaceId: string }> };
+import { jsonError, requireSpaceHost, requireUser, type SpaceCtx } from "@/lib/guards";
 
 const UpdateSpaceSchema = z.object({
     name: z.string().trim().min(1).max(50).optional(),
@@ -13,11 +11,9 @@ const UpdateSpaceSchema = z.object({
     })
 
 // GET /api/spaces/[spaceId]: details, host and current stream
-export async function GET(_request: Request, { params }: Ctx) {
-    const session = await auth();
-    if (!session?.user?.id) {
-        return Response.json({ error: "Unauthorized" }, { status: 401 });
-    }
+export async function GET(_request: Request, { params }: SpaceCtx) {
+    const user = await requireUser();
+    if (!user.ok) return user.response;
 
     const { spaceId } = await params;
 
@@ -38,78 +34,33 @@ export async function GET(_request: Request, { params }: Ctx) {
             _count: { select: { streams: true } },
         },
     })
-    if (!space) {
-        return Response.json({ error: "Space not found" }, { status: 404 });
-    }
+    if (!space) return jsonError("Space not found", 404);
     return Response.json({ space });
 }
 
 // PATCH /api/spaces/[spaceId]: rename / toggle isActive (host only)
-export async function PATCH(request: Request, { params }: Ctx) {
-    const session = await auth();
-    if (!session?.user?.id) {
-        return Response.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
+export async function PATCH(request: Request, { params }: SpaceCtx) {
     const { spaceId } = await params;
+    const guard = await requireSpaceHost(spaceId);
+    if (!guard.ok) return guard.response;
 
     const parsed = UpdateSpaceSchema.safeParse(await request.json().catch(() => null));
-    if (!parsed.success) {
-        return Response.json({ error: parsed.error.issues[0].message }, { status: 400 });
-    }
-
-    const existing = await db.space.findUnique({
-        where: { id: spaceId },
-        select: { hostId: true }
-    })
-    if (!existing) {
-        return Response.json({ error: "Space not found" }, { status: 404 });
-    }
-
-    if (existing.hostId !== session.user.id) {
-        return Response.json({ error: "Only the host can update this space" }, { status: 403 });
-    }
+    if (!parsed.success) return jsonError(parsed.error.issues[0].message, 400);
 
     const space = await db.space.update({
         where: { id: spaceId },
         data: parsed.data,
-        select: {
-            id: true,
-            name: true,
-            isActive: true,
-        }
-    })
+        select: { id: true, name: true, isActive: true },
+    });
     return Response.json({ space });
 }
 
 // DELETE /api/spaces/[spaceId]: host only; streams + current stream cascade
-export async function DELETE(_request: Request, { params }: Ctx) {
-    const session = await auth();
-    if (!session?.user?.id) {
-        return Response.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
+export async function DELETE(_request: Request, { params }: SpaceCtx) {
     const { spaceId } = await params;
+    const guard = await requireSpaceHost(spaceId);
+    if (!guard.ok) return guard.response;
 
-    const existing = await db.space.findUnique({
-        where: { id: spaceId },
-        select: { hostId: true }
-    })
-
-    if (!existing) {
-        return Response.json(
-            { error: "Space not found" },
-            { status: 404 }
-        );
-    }
-
-    if (existing.hostId !== session.user.id) {
-        return Response.json({ error: "Only the host can delete this space" }, { status: 403 });
-    }
-
-    await db.space.delete({
-        where: { id: spaceId },
-    })
-
+    await db.space.delete({ where: { id: spaceId } });
     return Response.json({ message: "Space deleted" });
 }
