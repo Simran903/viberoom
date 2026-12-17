@@ -15,10 +15,12 @@ export async function POST(_request: Request, { params }: StreamCtx) {
 
     const stream = await db.stream.findUnique({
         where: { id: streamId },
-        select: { id: true },
+        select: { active: true, played: true, space: { select: { isActive: true } } },
     })
 
     if (!stream) return jsonError("Stream not found", 404);
+    if (!stream.active || stream.played) return jsonError("Only songs still in the queue can be upvoted", 409);
+    if (stream.space && !stream.space.isActive) return jsonError("This space is not active", 409);
 
     try {
         await db.upvote.create({

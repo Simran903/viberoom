@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 export async function GET() {
     const session = await auth();
     if (!session?.user?.email) {
-        return new Response("Unauthorized", { status: 401 });
+        return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     const streams = await db.stream.findMany({
