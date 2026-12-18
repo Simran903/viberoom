@@ -46,29 +46,29 @@ export function NowPlaying({ space, current, upNext, isHost, onChange }: Props) 
             {current ? (
                 <Player song={current} />
             ) : (
-                <div className="flex aspect-video items-center justify-center bg-zinc-900 text-zinc-500">
+                <div className="flex aspect-video items-center justify-center border-b border-background-800 bg-background-950 text-text-400">
                     Nothing playing
                 </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-4 p-5">
+            <div className="flex flex-wrap items-center gap-6 p-6">
                 <div className="min-w-0 flex-1">
-                    <p className="text-sm font-bold uppercase text-violet-300">Now playing</p>
+                    <p className="text-sm font-bold uppercase text-accent-300">Now playing</p>
                     {current ? (
                         <>
-                            <h2 className="mt-1 truncate text-xl font-bold">{current.title}</h2>
-                            <p className="mt-1 flex items-center gap-2 text-sm text-zinc-400">
+                            <h2 className="mt-2 truncate text-xl font-bold">{current.title}</h2>
+                            <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-text-300">
                                 <TypeBadge type={current.type} />
                                 added by {current.addedByUser?.name ?? "someone"} · started {timeAgo(current.playedTs)}
                             </p>
                         </>
                     ) : (
-                        <p className="mt-1 text-zinc-500">—</p>
+                        <p className="mt-2 text-text-400">Nothing yet</p>
                     )}
                 </div>
 
                 {isHost && (
-                    <div className="flex gap-2">
+                    <div className="flex gap-3">
                         {current && (
                             <Button variant="secondary" disabled={loading} onClick={handleStop}>Stop</Button>
                         )}
@@ -80,14 +80,14 @@ export function NowPlaying({ space, current, upNext, isHost, onChange }: Props) 
             </div>
 
             {upNext && (
-                <div className="flex items-center gap-3 border-t border-white/10 px-5 py-3 text-sm">
-                    <span className="text-zinc-500">Up next</span>
+                <div className="flex items-center gap-4 border-t border-background-800 px-6 py-4 text-sm">
+                    <span className="shrink-0 text-text-400">Up next</span>
                     <Thumb src={upNext.smallImg} className="h-8 w-14" />
-                    <span className="truncate text-zinc-300">{upNext.title}</span>
+                    <span className="truncate text-text-200">{upNext.title}</span>
                 </div>
             )}
 
-            {error && <div className="px-5 pb-4"><ErrorText>{error}</ErrorText></div>}
+            {error && <div className="px-6 pb-6"><ErrorText>{error}</ErrorText></div>}
         </Card>
     );
 }

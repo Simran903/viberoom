@@ -1,11 +1,13 @@
+import { Page, PageHeader } from "@/components/ui";
 import { SpacesDashboard } from "./SpacesDashboard";
 
 export const metadata = { title: "Spaces · VibeRoom" };
 
 export default function SpacesPage() {
     return (
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">
+        <Page>
+            <PageHeader title="Spaces" subtitle="Jump into a room or start your own." />
             <SpacesDashboard />
-        </main>
+        </Page>
     );
 }

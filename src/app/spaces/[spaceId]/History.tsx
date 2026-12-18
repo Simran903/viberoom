@@ -1,22 +1,24 @@
 import type { HistoryStream } from "@/lib/types";
-import { Card, Thumb, timeAgo } from "@/components/ui";
+import { Card, ListHeader, Thumb, timeAgo } from "@/components/ui";
 
 export function History({ songs }: { songs: HistoryStream[] }) {
     return (
         <Card className="p-0">
-            <h2 className="px-5 pt-5 font-bold">Recently played</h2>
+            <ListHeader title="Recently played" />
 
-            {songs.length === 0 && <p className="px-5 py-8 text-sm text-zinc-500">Nothing has played yet.</p>}
+            {songs.length === 0 && (
+                <p className="border-t border-background-800 px-6 py-12 text-center text-sm text-text-400">Nothing has played yet.</p>
+            )}
 
-            <ul className="mt-3 divide-y divide-white/5">
+            <ul className="divide-y divide-background-800 border-t border-background-800 empty:hidden">
                 {songs.map((song) => (
-                    <li key={song.id} className="flex items-center gap-3 px-5 py-3">
+                    <li key={song.id} className="flex items-center gap-4 px-6 py-4">
                         <Thumb src={song.smallImg} className="h-9 w-14" />
                         <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm text-zinc-300">{song.title}</p>
-                            <p className="text-sm text-zinc-500">{song.addedByUser.name} · ▲ {song.upvoteCount}</p>
+                            <p className="truncate text-sm text-text-200">{song.title}</p>
+                            <p className="mt-1 text-sm text-text-400">{song.addedByUser.name} · ▲ {song.upvoteCount}</p>
                         </div>
-                        <span className="text-sm text-zinc-500">{timeAgo(song.playedTs)}</span>
+                        <span className="shrink-0 text-sm text-text-400">{timeAgo(song.playedTs)}</span>
                     </li>
                 ))}
             </ul>

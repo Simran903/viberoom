@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { addStream } from "@/lib/api";
 import type { SpaceDetail } from "@/lib/types";
-import { Button, Card, ErrorText, getErrorMessage } from "@/components/ui";
+import { Button, Card, ErrorText, Input, getErrorMessage } from "@/components/ui";
 
 export function AddStreamForm({ space, onAdded }: { space: SpaceDetail; onAdded: () => void }) {
     const [url, setUrl] = useState("");
@@ -27,13 +27,13 @@ export function AddStreamForm({ space, onAdded }: { space: SpaceDetail; onAdded:
     return (
         <Card>
             <h2 className="font-bold">Add a song</h2>
-            <form onSubmit={handleSubmit} className="mt-3 space-y-3">
-                <input
+            <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+                <Input
                     value={url}
                     onChange={(e) => setUrl(e.target.value)}
                     disabled={!space.isActive}
                     placeholder={space.isActive ? "Paste a YouTube or Spotify link" : "This space is paused"}
-                    className="w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none focus:border-violet-400 disabled:opacity-50"
+                    aria-label="Song link"
                 />
                 <ErrorText>{error}</ErrorText>
                 <Button type="submit" disabled={adding || !url.trim() || !space.isActive} className="w-full">

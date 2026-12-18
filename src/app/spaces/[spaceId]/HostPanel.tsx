@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { clearQueue, deleteSpace, updateSpace } from "@/lib/api";
 import type { SpaceDetail } from "@/lib/types";
-import { Button, Card, ErrorText, getErrorMessage } from "@/components/ui";
+import { Button, Card, ErrorText, Input, getErrorMessage } from "@/components/ui";
 
 type Props = {
     space: SpaceDetail;
@@ -64,33 +64,35 @@ export function HostPanel({ space, queueLength, onChange }: Props) {
         <Card>
             <h2 className="font-bold">Host controls</h2>
 
-            <form onSubmit={handleRename} className="mt-4 flex gap-2">
-                <input
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    maxLength={50}
-                    className="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none focus:border-violet-400"
-                />
-                <Button type="submit" variant="secondary" disabled={!name.trim() || name === space.name}>
-                    Rename
-                </Button>
+            <form onSubmit={handleRename} className="mt-6">
+                <label htmlFor="space-name" className="text-sm text-text-400">Name</label>
+                <div className="mt-2 flex gap-3">
+                    <Input id="space-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={50} />
+                    <Button type="submit" variant="secondary" size="small" className="shrink-0" disabled={!name.trim() || name === space.name}>
+                        Rename
+                    </Button>
+                </div>
             </form>
 
-            <div className="mt-4 flex flex-wrap gap-2">
-                <Button variant="secondary" onClick={handleTogglePause}>
-                    {space.isActive ? "Pause space" : "Resume space"}
-                </Button>
-                <Button variant="secondary" onClick={handleClearQueue} disabled={queueLength === 0}>
-                    Clear queue
-                </Button>
-                <Button variant="danger" onClick={handleDelete}>
+            <div className="mt-6">
+                <p className="text-sm text-text-400">Playback</p>
+                <div className="mt-2 flex flex-wrap gap-3">
+                    <Button variant="secondary" size="small" onClick={handleTogglePause}>
+                        {space.isActive ? "Pause space" : "Resume space"}
+                    </Button>
+                    <Button variant="secondary" size="small" onClick={handleClearQueue} disabled={queueLength === 0}>
+                        Clear queue
+                    </Button>
+                </div>
+            </div>
+
+            <div className="mt-6 border-t border-background-800 pt-6">
+                <Button variant="danger" size="small" onClick={handleDelete}>
                     Delete space
                 </Button>
             </div>
 
-            <div className="mt-3">
-                <ErrorText>{error}</ErrorText>
-            </div>
+            {error && <div className="mt-4"><ErrorText>{error}</ErrorText></div>}
         </Card>
     );
 }

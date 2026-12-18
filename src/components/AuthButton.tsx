@@ -1,6 +1,7 @@
 "use client";
 
 import { signIn, signOut, useSession } from "next-auth/react";
+import { Button } from "@/components/ui";
 
 export function AuthButton() {
     const { data: session, status } = useSession();
@@ -9,18 +10,18 @@ export function AuthButton() {
 
     if (!session) {
         return (
-            <button onClick={() => signIn("google")} className="rounded-lg bg-white px-3 py-1.5 text-sm font-bold text-black">
+            <Button size="small" onClick={() => signIn("google")}>
                 Sign in with Google
-            </button>
+            </Button>
         );
     }
 
     return (
-        <div className="flex items-center gap-3 text-sm">
-            <span className="text-zinc-300">{session.user.name}</span>
-            <button onClick={() => signOut()} className="rounded-lg border border-white/15 px-3 py-1.5 hover:bg-white/10">
+        <div className="flex items-center gap-4">
+            <span className="hidden text-sm text-text-200 sm:inline">{session.user.name}</span>
+            <Button variant="secondary" size="small" onClick={() => signOut()}>
                 Sign out
-            </button>
+            </Button>
         </div>
     );
 }

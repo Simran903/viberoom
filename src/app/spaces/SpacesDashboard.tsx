@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createSpace, listSpaces } from "@/lib/api";
 import type { SpaceListItem } from "@/lib/types";
-import { Button, Card, ErrorText, Skeleton, getErrorMessage } from "@/components/ui";
+import { Button, Card, ErrorText, Input, Skeleton, getErrorMessage } from "@/components/ui";
 
 export function SpacesDashboard() {
     const [showMine, setShowMine] = useState(false);
@@ -27,37 +27,19 @@ export function SpacesDashboard() {
     }
 
     return (
-        <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+        <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
             <div>
-                <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-                    <div>
-                        <h1 className="text-3xl font-bold">Spaces</h1>
-                        <p className="mt-1 text-zinc-400">Jump into a room or start your own.</p>
-                    </div>
-                    <div className="flex gap-1 rounded-lg border border-white/10 p-1 text-sm">
-                        <TabButton active={!showMine} onClick={() => switchTab(false)}>All active</TabButton>
-                        <TabButton active={showMine} onClick={() => switchTab(true)}>Hosted by me</TabButton>
-                    </div>
+                <div className="mb-6 flex gap-3">
+                    <Button size="small" active={!showMine} onClick={() => switchTab(false)}>All active</Button>
+                    <Button size="small" active={showMine} onClick={() => switchTab(true)}>Hosted by me</Button>
                 </div>
-
                 <SpaceList spaces={spaces} error={error} showMine={showMine} />
             </div>
 
-            <aside>
+            <aside className="lg:sticky lg:top-6">
                 <CreateSpaceForm />
             </aside>
         </div>
-    );
-}
-
-function TabButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-    return (
-        <button
-            onClick={onClick}
-            className={`rounded-md px-3 py-1.5 ${active ? "bg-white/10 text-white" : "text-zinc-400 hover:text-white"}`}
-        >
-            {children}
-        </button>
     );
 }
 
@@ -66,37 +48,37 @@ function SpaceList({ spaces, error, showMine }: { spaces: SpaceListItem[] | null
 
     if (!spaces) {
         return (
-            <div className="grid gap-4 sm:grid-cols-2">
-                <Skeleton className="h-32" />
-                <Skeleton className="h-32" />
+            <div className="grid gap-6 sm:grid-cols-2">
+                <Skeleton className="h-36" />
+                <Skeleton className="h-36" />
             </div>
         );
     }
 
     if (spaces.length === 0) {
         return (
-            <Card className="py-12 text-center text-zinc-400">
+            <Card className="py-16 text-center text-text-300">
                 {showMine ? "You aren't hosting any spaces yet." : "No active spaces right now."}
             </Card>
         );
     }
 
     return (
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-6 sm:grid-cols-2">
             {spaces.map((space) => (
                 <li key={space.id}>
                     <Link
                         href={`/spaces/${space.id}`}
-                        className="block rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-violet-400/50"
+                        className="flex h-full min-h-36 flex-col rounded-2xl border border-background-800 bg-background-900 p-6 transition-colors hover:border-accent-400/50"
                     >
                         <div className="flex items-start justify-between gap-3">
                             <h2 className="text-xl font-bold">{space.name}</h2>
                             {space.isActive
-                                ? <span className="text-sm text-emerald-400">● Live</span>
-                                : <span className="text-sm text-zinc-500">Paused</span>}
+                                ? <span className="text-sm text-accent-400">● Live</span>
+                                : <span className="text-sm text-text-400">Paused</span>}
                         </div>
-                        <p className="mt-1 text-sm text-zinc-400">Hosted by {space.host.name ?? "someone"}</p>
-                        <p className="mt-6 text-sm text-zinc-500">{space._count.streams} songs</p>
+                        <p className="mt-2 text-sm text-text-300">Hosted by {space.host.name ?? "someone"}</p>
+                        <p className="mt-auto pt-6 text-sm text-text-400">{space._count.streams} songs</p>
                     </Link>
                 </li>
             ))}
@@ -126,14 +108,14 @@ function CreateSpaceForm() {
     return (
         <Card>
             <h2 className="font-bold">Start a space</h2>
-            <p className="mt-1 text-sm text-zinc-400">You&apos;ll be the host and control playback.</p>
-            <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-                <input
+            <p className="mt-2 text-sm text-text-300">You&apos;ll be the host and control playback.</p>
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                <Input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     maxLength={50}
                     placeholder="e.g. Friday Night Vibes"
-                    className="w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none focus:border-violet-400"
+                    aria-label="Space name"
                 />
                 <ErrorText>{error}</ErrorText>
                 <Button type="submit" disabled={saving || !name.trim()} className="w-full">

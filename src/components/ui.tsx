@@ -1,26 +1,104 @@
+import Link from "next/link";
 import type { StreamType } from "@/lib/types";
 
-const buttonStyles = {
-    primary: "bg-violet-500 text-white hover:bg-violet-400",
-    secondary: "border border-white/15 bg-white/5 hover:bg-white/10",
-    danger: "border border-red-500/40 text-red-300 hover:bg-red-500/15",
-};
+// From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/nice-walrus-6
+// MIT License, Copyright (c) cssbuttons-io (cssbuttons.io)
+// The styles are in globals.css (.gooey-button).
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-    variant?: keyof typeof buttonStyles;
+    variant?: "primary" | "secondary" | "accent" | "danger";
+    size?: "normal" | "small";
+    /** Keep the button filled, e.g. the selected tab */
+    active?: boolean;
 };
 
-export function Button({ variant = "primary", className = "", ...props }: ButtonProps) {
+export function Button({ variant = "primary", size = "normal", active = false, className = "", children, ...props }: ButtonProps) {
+    let classes = "gooey-button";
+    if (variant !== "primary") classes += ` gooey-button--${variant}`;
+    if (size === "small") classes += " gooey-button--small";
+    if (active) classes += " gooey-button--active";
+
     return (
-        <button
-            {...props}
-            className={`rounded-lg px-3.5 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40 ${buttonStyles[variant]} ${className}`}
-        />
+        <button {...props} className={`${classes} ${className}`}>
+            {children}
+            <GooeyBlobs />
+        </button>
+    );
+}
+
+/** The three blobs that fill a .gooey-button on hover. */
+export function GooeyBlobs() {
+    return (
+        <span className="gooey-button__blobs">
+            <span />
+            <span />
+            <span />
+        </span>
+    );
+}
+
+/** SVG filter that melts the blobs together. Render once per page. */
+export function GooeyFilter() {
+    return (
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" className="block h-0 w-0" aria-hidden>
+            <defs>
+                <filter id="gooey-filter">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+                    <feBlend in="SourceGraphic" in2="goo" />
+                </filter>
+            </defs>
+        </svg>
+    );
+}
+
+/** Every page uses this, so all pages line up with the nav. */
+export function Page({ children }: { children: React.ReactNode }) {
+    return <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">{children}</main>;
+}
+
+type PageHeaderProps = {
+    title: React.ReactNode;
+    subtitle?: React.ReactNode;
+    backHref?: string;
+    backLabel?: string;
+};
+
+export function PageHeader({ title, subtitle, backHref, backLabel }: PageHeaderProps) {
+    return (
+        <header className="mb-8">
+            {backHref && (
+                <Link href={backHref} className="mb-3 inline-block text-sm text-text-400 hover:text-text-200">
+                    ← {backLabel}
+                </Link>
+            )}
+            <h1 className="text-3xl font-bold leading-tight">{title}</h1>
+            {subtitle && <p className="mt-2 text-text-300">{subtitle}</p>}
+        </header>
     );
 }
 
 export function Card({ className = "", children }: { className?: string; children: React.ReactNode }) {
-    return <section className={`rounded-2xl border border-white/10 bg-white/[0.03] p-5 ${className}`}>{children}</section>;
+    return <section className={`rounded-2xl border border-background-800 bg-background-900 p-6 ${className}`}>{children}</section>;
+}
+
+/** Title row for a card that holds a list. Put the list right after it. */
+export function ListHeader({ title, count }: { title: string; count?: string }) {
+    return (
+        <div className="flex items-baseline justify-between px-6 pb-4 pt-6">
+            <h2 className="font-bold">{title}</h2>
+            {count && <span className="text-sm text-text-400">{count}</span>}
+        </div>
+    );
+}
+
+export function Input({ className = "", ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
+    return (
+        <input
+            {...props}
+            className={`w-full rounded-lg border border-background-800 bg-background-950 px-3 py-2.5 text-sm outline-none placeholder:text-text-600 focus:border-accent-400 disabled:opacity-50 ${className}`}
+        />
+    );
 }
 
 export function ErrorText({ children }: { children: React.ReactNode }) {
@@ -29,7 +107,7 @@ export function ErrorText({ children }: { children: React.ReactNode }) {
 }
 
 export function Skeleton({ className = "" }: { className?: string }) {
-    return <div className={`animate-pulse rounded-lg bg-white/5 ${className}`} />;
+    return <div className={`animate-pulse rounded-lg bg-background-800 ${className}`} />;
 }
 
 export function TypeBadge({ type }: { type: StreamType }) {
@@ -41,7 +119,7 @@ export function TypeBadge({ type }: { type: StreamType }) {
 
 export function Thumb({ src, className = "h-12 w-20" }: { src: string; className?: string }) {
     if (!src) {
-        return <div className={`flex shrink-0 items-center justify-center rounded-md bg-white/5 text-zinc-500 ${className}`}>♫</div>;
+        return <div className={`flex shrink-0 items-center justify-center rounded-md bg-background-800 text-text-400 ${className}`}>♫</div>;
     }
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={src} alt="" className={`shrink-0 rounded-md object-cover ${className}`} />;
