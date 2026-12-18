@@ -14,7 +14,7 @@ export function Button({ variant = "primary", className = "", ...props }: Button
     return (
         <button
             {...props}
-            className={`rounded-lg px-3.5 py-2 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-40 ${buttonStyles[variant]} ${className}`}
+            className={`rounded-lg px-3.5 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40 ${buttonStyles[variant]} ${className}`}
         />
     );
 }
@@ -34,9 +34,9 @@ export function Skeleton({ className = "" }: { className?: string }) {
 
 export function TypeBadge({ type }: { type: StreamType }) {
     if (type === "Youtube") {
-        return <span className="rounded bg-red-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-red-300">YouTube</span>;
+        return <span className="rounded bg-red-500/15 px-1.5 py-0.5 text-sm font-bold uppercase text-red-300">YouTube</span>;
     }
-    return <span className="rounded bg-green-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-green-300">Spotify</span>;
+    return <span className="rounded bg-green-500/15 px-1.5 py-0.5 text-sm font-bold uppercase text-green-300">Spotify</span>;
 }
 
 export function Thumb({ src, className = "h-12 w-20" }: { src: string; className?: string }) {

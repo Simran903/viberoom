@@ -35,17 +35,17 @@ export function MyStreams() {
                     <li key={song.id} className="flex items-center gap-4 px-5 py-3">
                         <Thumb src={song.smallImg} />
                         <div className="min-w-0 flex-1">
-                            <a href={song.url} target="_blank" rel="noreferrer" className="block truncate font-medium hover:underline">
+                            <a href={song.url} target="_blank" rel="noreferrer" className="block truncate font-bold hover:underline">
                                 {song.title}
                             </a>
-                            <p className="mt-1 flex items-center gap-1.5 text-xs text-zinc-500">
+                            <p className="mt-1 flex items-center gap-1.5 text-sm text-zinc-500">
                                 <TypeBadge type={song.type} />
                                 {song.space && <Link href={`/spaces/${song.space.id}`} className="hover:text-white">{song.space.name}</Link>}
                                 · {timeAgo(song.createAt)}
                             </p>
                         </div>
                         <span className="text-sm text-zinc-400">▲ {song._count.upvotes}</span>
-                        <span className="w-16 text-right text-xs text-zinc-500">{song.played ? "Played" : "Queued"}</span>
+                        <span className="w-16 text-right text-sm text-zinc-500">{song.played ? "Played" : "Queued"}</span>
                     </li>
                 ))}
             </ul>

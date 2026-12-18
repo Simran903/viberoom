@@ -53,10 +53,10 @@ export function NowPlaying({ space, current, upNext, isHost, onChange }: Props) 
 
             <div className="flex flex-wrap items-center gap-4 p-5">
                 <div className="min-w-0 flex-1">
-                    <p className="text-xs font-medium uppercase text-violet-300">Now playing</p>
+                    <p className="text-sm font-bold uppercase text-violet-300">Now playing</p>
                     {current ? (
                         <>
-                            <h2 className="mt-1 truncate text-lg font-semibold">{current.title}</h2>
+                            <h2 className="mt-1 truncate text-xl font-bold">{current.title}</h2>
                             <p className="mt-1 flex items-center gap-2 text-sm text-zinc-400">
                                 <TypeBadge type={current.type} />
                                 added by {current.addedByUser?.name ?? "someone"} · started {timeAgo(current.playedTs)}

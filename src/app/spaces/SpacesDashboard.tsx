@@ -90,10 +90,10 @@ function SpaceList({ spaces, error, showMine }: { spaces: SpaceListItem[] | null
                         className="block rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-violet-400/50"
                     >
                         <div className="flex items-start justify-between gap-3">
-                            <h2 className="text-lg font-semibold">{space.name}</h2>
+                            <h2 className="text-xl font-bold">{space.name}</h2>
                             {space.isActive
-                                ? <span className="text-xs text-emerald-400">● Live</span>
-                                : <span className="text-xs text-zinc-500">Paused</span>}
+                                ? <span className="text-sm text-emerald-400">● Live</span>
+                                : <span className="text-sm text-zinc-500">Paused</span>}
                         </div>
                         <p className="mt-1 text-sm text-zinc-400">Hosted by {space.host.name ?? "someone"}</p>
                         <p className="mt-6 text-sm text-zinc-500">{space._count.streams} songs</p>
@@ -125,7 +125,7 @@ function CreateSpaceForm() {
 
     return (
         <Card>
-            <h2 className="font-semibold">Start a space</h2>
+            <h2 className="font-bold">Start a space</h2>
             <p className="mt-1 text-sm text-zinc-400">You&apos;ll be the host and control playback.</p>
             <form onSubmit={handleSubmit} className="mt-4 space-y-3">
                 <input

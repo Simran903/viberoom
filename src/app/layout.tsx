@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
+import { Noto_Sans_Symbols } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Nav } from "@/components/Nav";
+
+const notoSansSymbols = Noto_Sans_Symbols({
+  subsets: ["latin", "symbols"],
+  weight: ["400", "700"],
+  variable: "--font-noto-symbols",
+});
 
 export const metadata: Metadata = {
   title: "VibeRoom",
@@ -13,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // suppressHydrationWarning: browser extensions (e.g. Grammarly) add
     // attributes to <html>/<body> before React loads. Only affects these
     // two elements' own attributes, not their children.
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+    <html lang="en" className={`h-full antialiased ${notoSansSymbols.variable}`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col bg-zinc-950 text-zinc-100" suppressHydrationWarning>
         <Providers>
           <Nav />

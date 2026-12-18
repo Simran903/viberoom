@@ -9,7 +9,7 @@ export function AuthButton() {
 
     if (!session) {
         return (
-            <button onClick={() => signIn("google")} className="rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-black">
+            <button onClick={() => signIn("google")} className="rounded-lg bg-white px-3 py-1.5 text-sm font-bold text-black">
                 Sign in with Google
             </button>
         );

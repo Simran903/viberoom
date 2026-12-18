@@ -38,7 +38,7 @@ export function Queue({ songs, myId, isHost, onChange }: Props) {
 
     return (
         <Card className="p-0">
-            <h2 className="px-5 pt-5 font-semibold">Queue ({songs.length})</h2>
+            <h2 className="px-5 pt-5 font-bold">Queue ({songs.length})</h2>
             {error && <div className="px-5 pt-2"><ErrorText>{error}</ErrorText></div>}
 
             {songs.length === 0 && (
@@ -54,10 +54,10 @@ export function Queue({ songs, myId, isHost, onChange }: Props) {
                             <Thumb src={song.smallImg} className="h-10 w-16" />
 
                             <div className="min-w-0 flex-1">
-                                <a href={song.url} target="_blank" rel="noreferrer" className="block truncate text-sm font-medium hover:underline">
+                                <a href={song.url} target="_blank" rel="noreferrer" className="block truncate text-sm font-bold hover:underline">
                                     {song.title}
                                 </a>
-                                <p className="mt-1 flex items-center gap-1.5 text-xs text-zinc-500">
+                                <p className="mt-1 flex items-center gap-1.5 text-sm text-zinc-500">
                                     <TypeBadge type={song.type} />
                                     {song.addedByUser.name}
                                 </p>
@@ -71,7 +71,7 @@ export function Queue({ songs, myId, isHost, onChange }: Props) {
 
                             <button
                                 onClick={() => handleVote(song)}
-                                className={`w-11 rounded-lg border py-1 text-xs font-semibold ${song.hasUpvoted
+                                className={`w-11 rounded-lg border py-1 text-sm font-bold ${song.hasUpvoted
                                     ? "border-violet-400 bg-violet-500/20 text-violet-200"
                                     : "border-white/10 text-zinc-400 hover:text-white"}`}
                             >

@@ -62,7 +62,7 @@ export function HostPanel({ space, queueLength, onChange }: Props) {
 
     return (
         <Card>
-            <h2 className="font-semibold">Host controls</h2>
+            <h2 className="font-bold">Host controls</h2>
 
             <form onSubmit={handleRename} className="mt-4 flex gap-2">
                 <input

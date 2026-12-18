@@ -26,7 +26,7 @@ export function AddStreamForm({ space, onAdded }: { space: SpaceDetail; onAdded:
 
     return (
         <Card>
-            <h2 className="font-semibold">Add a song</h2>
+            <h2 className="font-bold">Add a song</h2>
             <form onSubmit={handleSubmit} className="mt-3 space-y-3">
                 <input
                     value={url}
