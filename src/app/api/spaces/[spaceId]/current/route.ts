@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { jsonError, requireUser, type SpaceCtx } from "@/lib/guards";
+import { jsonError, requireSpaceHost, requireUser, type SpaceCtx } from "@/lib/guards";
 
 export async function GET(_request: Request, { params }: SpaceCtx) {
     const user = await requireUser();
@@ -27,4 +27,15 @@ export async function GET(_request: Request, { params }: SpaceCtx) {
     return Response.json({
         stream: current?.stream ?? null
     })
+}
+
+export async function DELETE(_request: Request, { params }: SpaceCtx) {
+    const { spaceId } = await params;
+    const guard = await requireSpaceHost(spaceId);
+    if (!guard.ok) return guard.response;
+
+    await db.currentStream.deleteMany(
+        { where: { spaceId } }
+    );
+    return Response.json({ stream: null })
 }
