@@ -116,3 +116,4 @@ function Player({ song }: { song: CurrentStream }) {
         />
     );
 }
+
