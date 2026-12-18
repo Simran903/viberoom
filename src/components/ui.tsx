@@ -54,7 +54,7 @@ export function GooeyFilter() {
 
 /** Every page uses this, so all pages line up with the nav. */
 export function Page({ children }: { children: React.ReactNode }) {
-    return <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">{children}</main>;
+    return <main className="mx-auto w-full max-w-6xl flex-1 px-6 pb-10 pt-28">{children}</main>;
 }
 
 type PageHeaderProps = {
@@ -138,3 +138,50 @@ export function getErrorMessage(error: unknown) {
     return error instanceof Error ? error.message : "Something went wrong";
 }
 
+/** Four bouncing bars, like a music player. Takes the text color. */
+export function Equalizer({ className = "" }: { className?: string }) {
+    return (
+        <span className={`inline-flex h-3 items-end gap-0.5 ${className}`} aria-hidden>
+            {[0, 1, 2, 3].map((i) => (
+                <span
+                    key={i}
+                    className="w-0.5 animate-eq rounded-full bg-current"
+                    style={{ animationDelay: `${i * -0.2}s`, animationDuration: `${0.7 + i * 0.15}s` }}
+                />
+            ))}
+        </span>
+    );
+}
+
+/**
+ * The VibeRoom logo: a happy little face wearing headphones.
+ * While its parent `group` is hovered, it bobs its head and a music note floats up.
+ */
+export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
+    return (
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden className={`shrink-0 overflow-visible ${className}`}>
+            <g className="origin-[16px_26px] group-hover:animate-bob">
+                {/* Headband */}
+                <path d="M7 16a9 9 0 0 1 18 0" stroke="var(--color-accent-300)" strokeWidth="2.5" strokeLinecap="round" />
+                {/* Face */}
+                <circle cx="16" cy="18.5" r="8.5" fill="var(--color-primary-200)" />
+                {/* Ear cups */}
+                <rect x="4" y="14.5" width="5" height="9" rx="2.5" fill="var(--color-accent-400)" />
+                <rect x="23" y="14.5" width="5" height="9" rx="2.5" fill="var(--color-accent-400)" />
+                {/* Happy closed eyes */}
+                <path d="M12 18q1.3-1.6 2.6 0M17.4 18q1.3-1.6 2.6 0" stroke="var(--color-background-950)" strokeWidth="1.4" strokeLinecap="round" />
+                {/* Smile */}
+                <path d="M13.6 21.2q2.4 2.2 4.8 0" stroke="var(--color-background-950)" strokeWidth="1.4" strokeLinecap="round" />
+                {/* Blushing cheeks */}
+                <circle cx="11.6" cy="20.6" r="1.1" fill="var(--color-accent-400)" opacity="0.6" />
+                <circle cx="20.4" cy="20.6" r="1.1" fill="var(--color-accent-400)" opacity="0.6" />
+            </g>
+            {/* Music note, only visible on hover */}
+            <g className="opacity-0 group-hover:animate-note">
+                <path d="M27 3.5v6" stroke="var(--color-primary-300)" strokeWidth="1.3" strokeLinecap="round" />
+                <path d="M27 3.5l3 -1v2.2l-3 1" fill="var(--color-primary-300)" />
+                <circle cx="25.8" cy="9.7" r="1.5" fill="var(--color-primary-300)" />
+            </g>
+        </svg>
+    );
+}

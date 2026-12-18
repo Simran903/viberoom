@@ -11,7 +11,8 @@ export function AuthButton() {
     if (!session) {
         return (
             <Button size="small" onClick={() => signIn("google")}>
-                Sign in with Google
+                <span className="sm:hidden">Sign in</span>
+                <span className="hidden sm:inline">Sign in with Google</span>
             </Button>
         );
     }

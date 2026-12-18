@@ -80,6 +80,59 @@
   --color-accent-950: #0e0b0f;
 }
 
+/* Nav animations */
+@theme {
+  --animate-eq: eq 0.9s ease-in-out infinite;
+  --animate-bob: bob 0.6s ease-in-out infinite;
+  --animate-note: note 1.2s ease-out infinite;
+
+  /* The logo buddy nodding along */
+  @keyframes bob {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg) translateY(-1px); }
+  }
+
+  /* A little note floating up from the logo */
+  @keyframes note {
+    0% { opacity: 0; transform: translate(0, 4px) scale(0.6); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translate(3px, -6px) scale(1); }
+  }
+
+  /* Equalizer bars going up and down */
+  @keyframes eq {
+    0%, 100% { height: 25%; }
+    50% { height: 100%; }
+  }
+}
+
+/* Track progress bar under the nav: fills as the page scrolls (browsers that support it) */
+.scroll-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes scroll-progress {
+  to { transform: scaleX(1); }
+}
+
+/* Respect "reduce motion" in the system settings */
+@media (prefers-reduced-motion: reduce) {
+  .animate-eq,
+  .animate-spin,
+  .group:hover .group-hover\:animate-bob,
+  .group:hover .group-hover\:animate-note {
+    animation: none;
+  }
+}
+
 @layer base {
   body {
     font-family: var(--font-body);
